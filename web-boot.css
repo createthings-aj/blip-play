@@ -1,0 +1,16 @@
+/* Web loading screen (owner, 2026-12-09: "make a loading screen"). Shown by play.html until the world is ready
+   (web-boot.js). Card colours from the sign-in page; the three Blips are cut from it (art/tools/loading-blips.py). */
+#boot{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 40%,#4a2690 0%,#2a1458 55%,#18033e 100%);transition:opacity .45s ease;font:800 14px/1 -apple-system,system-ui,sans-serif}
+#boot.done{opacity:0;pointer-events:none}
+.boot-in{display:grid;justify-items:center;gap:26px;padding:24px}
+.boot-logo{width:min(56vw,388px);height:auto;image-rendering:pixelated}
+.boot-blips{display:flex;align-items:flex-end;gap:28px;height:150px}
+.boot-blips img{width:99px;height:auto;image-rendering:pixelated;animation:boot-hop 1.2s cubic-bezier(.3,0,.4,1) infinite}
+.boot-blips img:nth-child(2){animation-delay:.2s}.boot-blips img:nth-child(3){animation-delay:.4s}
+@keyframes boot-hop{0%,55%,100%{transform:translateY(0) scale(1.06,.94)}12%{transform:translateY(0) scale(1)}30%{transform:translateY(-34px) scale(.96,1.05)}48%{transform:translateY(0) scale(1)}}
+.boot-bar{position:relative;width:min(70vw,420px);height:22px;background:#261150;box-shadow:0 0 0 3px #18033e,0 0 0 6px #f0a0de,0 0 0 9px #18033e}
+.boot-bar i{position:absolute;left:0;top:0;bottom:0;width:4%;background:#fad048;box-shadow:inset 0 -5px 0 #d89a20,inset 0 3px 0 #fff0a8;animation:boot-fill 7s cubic-bezier(.15,.6,.3,1) forwards}
+#boot.done .boot-bar i{animation:none;width:100%;transition:width .25s}
+@keyframes boot-fill{to{width:88%}}
+.boot-say{margin:6px 0 0;padding:6px 12px;color:#c0a6f2;letter-spacing:.12em;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.boot-blips img{animation:none}.boot-bar i{animation-duration:.01s}}

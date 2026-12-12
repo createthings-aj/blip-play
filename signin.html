@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://lyhuhoyjukwrehdorvlp.supabase.co">
+<title>Blip: hang out with your friends</title><link rel="stylesheet" href="signin.css"><link rel="icon" type="image/png" sizes="32x32" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"></head>
+<body>
+<!-- The approved U6 sign-in picture (owner, 2026-12-09) with real fields and buttons laid over the drawn ones.
+     Positions are in signin.css, in the picture's own pixels (1704 x 920), so the page scales as one piece. -->
+<main class="stage">
+<img class="bg" src="game-art/signin-bg.png" alt="">
+<img class="bg motion" src="game-art/signin-motion.gif" alt="">
+<h1 class="vh">Blip: hang out with your friends. Chat, play, collect.</h1>
+
+<form id="signin" class="card-in" autocomplete="on" aria-label="Sign in">
+ <button type="button" class="hit" id="to-signup">Sign up</button>
+ <label class="vh" for="email">Email</label>
+ <input class="field" id="email" type="email" autocomplete="username" required>
+ <label class="vh" for="password">Password</label>
+ <input class="field" id="password" type="password" autocomplete="current-password" required>
+ <button type="button" class="link" id="to-reset">Forgot password?</button>
+ <button type="submit" class="hit" id="go">Sign in</button>
+ <button type="button" class="hit" id="guest">Play as a guest</button>
+</form>
+
+<!-- Sign up: drawn in the card's own colours over the same spot. -->
+<form id="signup" class="panel" hidden autocomplete="on" aria-label="Sign up">
+ <div class="head"><h2>Sign up</h2><button type="button" class="btn small" id="to-signin">Sign in</button></div>
+ <label>Name your friends see<input class="in" id="su-name" autocomplete="nickname" maxlength="40" required></label>
+ <label>Email<input class="in" id="su-email" type="email" autocomplete="email" required></label>
+ <label>Password<input class="in" id="su-password" type="password" autocomplete="new-password" minlength="8" required></label>
+ <button type="submit" class="btn gold" id="su-go">Create account</button>
+ <p class="foot">Blip is for ages 15 and up</p>
+</form>
+
+<!-- Forgot password (owner, 2026-12-11): the email link opens the account page, where a new password is chosen. -->
+<form id="reset" class="panel" hidden autocomplete="on" aria-label="Reset your password">
+ <div class="head"><h2>New password</h2><button type="button" class="btn small" id="reset-back">Sign in</button></div>
+ <p class="say">Type the email you signed up with. We'll send a link to choose a new password.</p>
+ <label>Email<input class="in" id="rs-email" type="email" autocomplete="email" required></label>
+ <button type="submit" class="btn gold" id="rs-go">Send reset link</button>
+ <p class="foot">Open the newest link, then come back here to sign in</p>
+</form>
+
+<p id="msg" role="alert" aria-live="polite"></p>
+
+<!-- Feedback (owner, 2026-12-11: "feedback button on home screen", then "an in game themed feedback form [that] sends the
+     answers to my google form"): a button on the floor at the bottom left opens the same feedback card as the game -->
+<button type="button" id="to-feedback"><svg viewBox="0 0 10 10" aria-hidden="true" shape-rendering="crispEdges"><path fill="#18033e" d="M1 1h8v1H1zM1 2h1v4H1zM8 2h1v4H8zM1 6h3v1H1zM5 6h4v1H5zM3 7h2v1H3zM3 8h1v1H3z"/><path fill="#fff6ff" d="M2 2h6v4H2zM4 6h1v1H4z"/><path fill="#764bc8" d="M3 3h1v1H3zM5 3h1v1H5zM3 4h4v1H3z"/></svg>Feedback</button>
+<form id="fbp" role="dialog" aria-label="Send feedback" hidden novalidate><b>Send feedback</b><p class="fb-lead">Tell us what you loved, what broke, or what you want next. Every note gets read.</p><span class="fb-q">What kind is it?</span><div class="fb-kinds" role="radiogroup" aria-label="What kind is it?"><button type="button" class="fb-kind" role="radio" aria-checked="false" data-v="I found a bug"><svg viewBox="0 0 8 8" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M2 0h1v1h-1zM5 0h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM0 5h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM7 5h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM0 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM7 7h1v1h-1z"/></svg>Bug</button><button type="button" class="fb-kind" role="radio" aria-checked="false" data-v="I have an idea"><svg viewBox="0 0 8 8" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM1 1h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM6 1h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1z"/></svg>Idea</button><button type="button" class="fb-kind" role="radio" aria-checked="false" data-v="It's too hard or too easy"><svg viewBox="0 0 8 8" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M3 0h1v1h-1zM4 0h1v1h-1zM0 1h1v1h-1zM1 1h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM6 1h1v1h-1zM7 1h1v1h-1zM0 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM7 2h1v1h-1zM0 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM7 3h1v1h-1zM0 4h1v1h-1zM1 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM1 7h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1z"/></svg>Too hard / easy</button><button type="button" class="fb-kind" role="radio" aria-checked="false" data-v="I loved it!"><svg viewBox="0 0 8 8" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M1 0h1v1h-1zM2 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM0 1h1v1h-1zM1 1h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM6 1h1v1h-1zM7 1h1v1h-1zM0 2h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1z"/></svg>Loved it</button><button type="button" class="fb-kind" role="radio" aria-checked="false" data-v="Just saying hi"><svg viewBox="0 0 8 8" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M1 0h1v1h-1zM3 0h1v1h-1zM5 0h1v1h-1zM1 1h1v1h-1zM3 1h1v1h-1zM5 1h1v1h-1zM1 2h1v1h-1zM3 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM0 4h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1z"/></svg>Say hi</button></div><label for="fb-note" class="fb-q">Your feedback</label><textarea id="fb-note" maxlength="1700" rows="5" placeholder="Type here…"></textarea><label for="fb-email" class="fb-q">Your email <small>(optional, if you want a reply)</small></label><input id="fb-email" type="email" maxlength="120" autocomplete="email"><p id="fb-say" role="status" aria-live="polite"></p><div class="fb-acts"><button type="button" id="fb-cancel">Cancel</button><button type="submit" id="fb-send">Send</button></div></form>
+
+<!-- Donate (owner, 2026-12-11: "put a donate button on the main menu make it look fun and encouragable"): the owner's Ko-fi,
+     on the floor under the card, opening in a new tab -->
+<a id="donate" href="https://ko-fi.com/verynormalthings" target="_blank" rel="noopener" aria-label="Support Blip with a tip on Ko-fi (opens a new tab)">
+ <span class="jar coin" aria-hidden="true"><img src="game-art/tip-coin.png" alt=""><i class="h1"></i><i class="h2"></i><i class="h3"></i></span>
+ <span class="txt"><b>Support Blip</b><small>Every tip helps</small></span>
+ <span class="go" aria-hidden="true">Tip on Ko-fi</span>
+</a>
+</main>
+<script src="web-live.js"></script><script src="web-auth.js"></script><script src="blip-hatch.js"></script><script src="signin.js"></script>
+</body></html>
